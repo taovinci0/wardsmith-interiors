@@ -7,6 +7,7 @@
  * vars are configured:
  *   RESEND_API_KEY, RESEND_FROM_EMAIL, RESEND_TO_EMAIL   — email notification
  *   SANITY_PROJECT_ID, SANITY_DATASET, SANITY_WRITE_TOKEN — CMS persistence
+ *   GHL_WEBHOOK_URL                                       — GoHighLevel inbound-webhook fan-out
  */
 
 const REQUIRED = [
@@ -103,6 +104,43 @@ async function createSanityDoc(payload, attachments) {
   return { stored: true }
 }
 
+/**
+ * Fan the enquiry out to GoHighLevel via their inbound webhook. Never fatal:
+ * the enquiry has already succeeded via email + Sanity, so a GHL outage only
+ * logs. Attachments are deliberately excluded (their workflow maps flat fields
+ * from a sample payload).
+ */
+async function sendToGhl(payload) {
+  const url = process.env.GHL_WEBHOOK_URL
+  if (!url) return { skipped: true }
+
+  const [firstName, ...rest] = String(payload.enquiry_name).trim().split(/\s+/)
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      source: 'wardsmithinteriors.co.uk enquiry form',
+      full_name: payload.enquiry_name,
+      first_name: firstName,
+      last_name: rest.join(' '),
+      email: payload.enquiry_email,
+      phone: payload.enquiry_phone,
+      address: payload.enquiry_address,
+      space_type: payload.enquiry_space_type,
+      project_description: payload.enquiry_project_description,
+      stage: payload.enquiry_stage,
+      budget: payload.enquiry_budget,
+      timeline: payload.enquiry_timeline,
+      inspiration: payload.enquiry_inspiration || '',
+      dimensions: payload.enquiry_dimensions || '',
+      requirements: payload.enquiry_requirements || '',
+      submitted_at: new Date().toISOString(),
+    }),
+  })
+  if (!res.ok) throw new Error(`GHL webhook failed: ${res.status} ${await res.text()}`)
+  return { sent: true }
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' })
@@ -117,16 +155,20 @@ export default async function handler(req, res) {
   const attachments = Array.isArray(payload.enquiry_files) ? payload.enquiry_files : []
 
   try {
-    const [email, stored] = await Promise.all([
+    const [email, stored, ghl] = await Promise.all([
       sendViaResend(payload, attachments),
       createSanityDoc(payload, attachments),
+      sendToGhl(payload).catch((err) => {
+        console.error('GHL fan-out failed (enquiry still delivered):', err)
+        return { failed: true }
+      }),
     ])
     if (email.skipped && stored.skipped) {
       return res
         .status(503)
         .json({ ok: false, error: 'Enquiry service is not configured yet. Please call or email us directly.' })
     }
-    return res.status(200).json({ ok: true, email: !email.skipped, stored: !stored.skipped })
+    return res.status(200).json({ ok: true, email: !email.skipped, stored: !stored.skipped, crm: Boolean(ghl.sent) })
   } catch (err) {
     console.error('enquiry failed:', err)
     return res.status(502).json({ ok: false, error: 'Could not submit enquiry. Please try again or contact us directly.' })
