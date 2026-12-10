@@ -17,6 +17,7 @@
   --sans: 'gotham', Montserrat, Arial, sans-serif;
   background: var(--ln);
   color: var(--g);
+  overflow-x: clip;
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.7;
@@ -71,7 +72,7 @@
 .wsv5 .nav-cta { display: inline-flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 26px; border: 1px solid var(--ln); border-radius: 2px; color: var(--ln) !important; font-size: 12.5px; }
 .wsv5 .nav-burger { display: none; background: none; border: 1px solid var(--ln); border-radius: 2px; color: var(--ln); height: 40px; padding: 0 16px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 .wsv5 .nav-drawer { display: none; }
-.wsv5 .nav-drawer.open { display: flex; position: fixed; inset: 64px 0 0; z-index: 49; background: var(--t); flex-direction: column; gap: 28px; padding: 48px 7%; font-size: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.wsv5 .nav-drawer.open { display: flex; position: fixed; inset: 76px 0 0; z-index: 49; background: var(--t); flex-direction: column; gap: 28px; padding: 48px 7%; font-size: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .wsv5 .nav-drawer a { color: var(--ln); text-decoration: none; }
 
 /* ---- hero ---- */
@@ -199,7 +200,7 @@
 .wsv5 .tellus-after p:first-child { margin: 0 0 6px; font-size: 15px; }
 .wsv5 .tellus-after a { text-decoration: underline; text-underline-offset: 5px; }
 .wsv5 .tellus-after .caption { margin: 0; }
-.wsv5 .tellus-fig { position: relative; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid rgb(43 45 47 / 0.16); }
+.wsv5 .tellus-fig { position: relative; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid rgb(43 45 47 / 0.16); overflow: hidden; }
 .wsv5 .tellus-fig svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .wsv5 .tellus-fig .fig { position: relative; margin: 0; font-family: var(--serif); font-weight: 300; font-size: 180px; line-height: 1; color: var(--t); }
 .wsv5 .tellus-fig .h4 { position: relative; margin: 10px 0 4px; color: var(--g); }
@@ -237,8 +238,8 @@
   .wsv5 .nav-burger { display: inline-flex; align-items: center; }
   .wsv5 .make-head, .wsv5 .make-grid { grid-template-columns: 1fr; }
   .wsv5 .make-tile.drop { margin-top: 0; }
-  .wsv5 .featured { grid-template-columns: 1fr; gap: 40px; }
-  .wsv5 .trio { grid-template-columns: 1fr; }
+  .wsv5 .featured, .wsv5 .featured.split-50 { grid-template-columns: 1fr; gap: 40px; }
+  .wsv5 .trio, .wsv5 .trio.cols-2 { grid-template-columns: 1fr; }
   .wsv5 .commitments { grid-template-columns: 1fr; }
   .wsv5 .commitments li { padding: 32px 0; }
   .wsv5 .story-grid { grid-template-columns: 1fr; }
@@ -277,6 +278,9 @@
   .wsv5 .hero-plate { margin: 16px 0 0; text-align: left; }
   .wsv5 .make { padding: 80px 0 88px; }
   .wsv5 .make-tile .ph { height: auto; aspect-ratio: 4 / 3; }
+  .wsv5 .make-row { flex-wrap: wrap; }
+  .wsv5 .make-price { white-space: normal; }
+  .wsv5 .make-price .fig { font-size: 24px; }
   .wsv5 .film { height: 420px; }
   .wsv5 .film-cta { bottom: 24px; }
   .wsv5 .story-grid { padding: 72px 0 88px; }
