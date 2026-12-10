@@ -19,8 +19,10 @@ export const homeV5 = {
   },
 
   hero: {
-    imageUrl: img('hero.jpg'),
-    imageAlt: 'Glazed dresser doors in a deep sage paint finish, with hand-forged copper handles',
+    // Full-frame 6K original from the site's own hero set (the previous crop zoomed 140% into the handles)
+    imageUrl:
+      'https://cdn.sanity.io/images/9ryg64p4/production/9bd45d542f1a00b7639f228f81f1761e73aece50-5894x3929.jpg?auto=format&w=2400&q=75',
+    imageAlt: 'Glazed cabinet doors in a deep sage paint finish, with hand-forged copper handles',
     eyebrow: 'Bespoke kitchens & fitted furniture · Essex',
     heading: 'Bespoke kitchens, made to be lived with.',
     body: 'Designed around how your household cooks, gathers and gets through the week. Made by our own team at Wicks Manor near Maldon, and fitted by the people who made it.',
