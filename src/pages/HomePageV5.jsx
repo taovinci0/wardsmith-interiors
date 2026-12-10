@@ -288,7 +288,7 @@ export function HomePageV5() {
               </Link>
             </div>
 
-            <Link to={featuredTo} className="tile featured reveal">
+            <Link to={featuredTo} className={`tile featured reveal${trioCols === 2 ? ' split-50' : ''}`}>
               <div className="featured-media">
                 <div className="ph">
                   <img src={featuredImg} alt={featuredAlt} loading="lazy" />

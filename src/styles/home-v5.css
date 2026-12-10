@@ -120,6 +120,8 @@
 .wsv5 .portfolio { background: var(--sd); padding: 128px 0; }
 .wsv5 .portfolio-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 56px; }
 .wsv5 .featured { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; align-items: center; margin-bottom: 72px; }
+/* While the row below is two-up, the featured split matches it so the image edge aligns. */
+.wsv5 .featured.split-50 { grid-template-columns: 1fr 1fr; }
 .wsv5 .featured-media { position: relative; }
 .wsv5 .featured-media .ph { height: 560px; }
 .wsv5 .mark { position: absolute; }
