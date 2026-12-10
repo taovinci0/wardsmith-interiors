@@ -417,11 +417,11 @@ export function HomePageV5() {
               </div>
               <div>
                 <p className="intro">{c.stories.intro}</p>
-                <p className="caption hint">{c.stories.scrollHint}</p>
               </div>
             </div>
           </div>
-          <div className="rail" tabIndex={0} aria-label="Client stories, scrolls sideways">
+          <div className="container">
+          <div className="rail" aria-label="Client stories">
             {c.stories.cards.map((s) => (
               <figure key={s.id} className="story-card">
                 <div className="media">
@@ -438,7 +438,7 @@ export function HomePageV5() {
                 </figcaption>
               </figure>
             ))}
-            <div aria-hidden="true" style={{ flex: '0 0 1px' }} />
+          </div>
           </div>
           <div className="container google-row">
             <p className="score">

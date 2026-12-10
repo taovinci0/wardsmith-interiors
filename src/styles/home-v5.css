@@ -176,10 +176,8 @@
 .wsv5 .stories-head { position: relative; display: grid; grid-template-columns: 3fr 2fr; gap: 64px; align-items: end; padding-bottom: 4px; }
 .wsv5 .stories-head .intro { margin: 0 0 6px; }
 .wsv5 .stories-head .hint { margin: 0; }
-.wsv5 .rail { position: relative; margin-top: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(2.5%, calc((100% - 1550px) / 2)); padding-left: max(2.5%, calc((100% - 1550px) / 2)); padding-bottom: 8px; display: flex; gap: 24px; scrollbar-width: none; }
-.wsv5 .rail::-webkit-scrollbar { height: 0; }
-.wsv5 .rail:focus-visible { outline: 2px solid var(--t); outline-offset: 4px; }
-.wsv5 .story-card { flex: 0 0 clamp(340px, 23vw, 460px); margin: 0; scroll-snap-align: start; }
+.wsv5 .rail { position: relative; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.wsv5 .story-card { margin: 0; }
 .wsv5 .story-card .media { position: relative; height: 440px; }
 .wsv5 .story-card .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wsv5 .story-card .play { position: absolute; left: 16px; top: 16px; height: 48px; padding: 0 20px; background: var(--ln); color: var(--g); }
@@ -251,6 +249,7 @@
   .wsv5 .dim-line .tick { width: 1px; height: 9px; }
   .wsv5 .dim-line .rule { height: 1px; width: auto; }
   .wsv5 .stories-head { grid-template-columns: 1fr; gap: 16px; }
+  .wsv5 .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wsv5 .tellus-grid { grid-template-columns: 1fr; gap: 56px; }
   .wsv5 .tellus-fig { border-left: 0; }
   .wsv5 .trade-grid { grid-template-columns: 1fr; gap: 32px; align-items: start; }
@@ -291,7 +290,9 @@
   .wsv5 .guarantee-fig .fig { font-size: 150px; }
   .wsv5 .stories { padding: 110px 0 88px; }
   .wsv5 .stories-quote { font-size: 240px; top: -124px; }
-  .wsv5 .story-card { flex: 0 0 80vw; }
+  .wsv5 .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 24px; padding-bottom: 8px; scrollbar-width: none; }
+  .wsv5 .rail::-webkit-scrollbar { height: 0; }
+  .wsv5 .story-card { flex: 0 0 80vw; scroll-snap-align: start; }
   .wsv5 .story-card .media { height: 400px; }
   .wsv5 .google-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   .wsv5 .tellus { padding: 88px 0; }
