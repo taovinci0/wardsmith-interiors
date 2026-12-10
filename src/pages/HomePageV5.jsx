@@ -18,21 +18,32 @@ import '../styles/home-v5.css'
  * Adobe Fonts kit ID arrives; Playfair/Montserrat stand in, as approved.
  */
 
-/** Gentle 500ms fade-up as sections enter view; no-op for reduced motion. */
-function useReveal(rootRef) {
+/**
+ * Gentle 500ms fade-up as sections enter view. Reveals via inline style, not
+ * a class: React re-renders (e.g. when CMS data arrives) reset className and
+ * were wiping the revealed state, leaving sections at opacity 0. The effect
+ * re-runs on data changes to pick up any re-created nodes.
+ */
+function useReveal(rootRef, deps) {
   useEffect(() => {
     const root = rootRef.current
     if (!root) return undefined
-    const els = root.querySelectorAll('.reveal')
+    const show = (el, animate) => {
+      el.dataset.wsRevealed = '1'
+      el.style.opacity = '1'
+      if (animate) el.style.animation = 'wsv5-fade-up 0.5s ease-out both'
+    }
+    const els = [...root.querySelectorAll('.reveal')].filter((el) => !el.dataset.wsRevealed)
+    if (!els.length) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach((el) => el.classList.add('is-visible'))
+      els.forEach((el) => show(el, false))
       return undefined
     }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
+            show(e.target, true)
             io.unobserve(e.target)
           }
         })
@@ -41,7 +52,8 @@ function useReveal(rootRef) {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [rootRef])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
 }
 
 /** Sticky mobile CTA: appears after the hero, hides over the closing section. */
@@ -107,7 +119,7 @@ export function HomePageV5() {
   const rootRef = useRef(null)
   const heroRef = useRef(null)
   const tellusRef = useRef(null)
-  useReveal(rootRef)
+  useReveal(rootRef, [home, featured, allProjects])
   const showMobileCta = useMobileCta(heroRef, tellusRef)
 
   const [menuOpen, setMenuOpen] = useState(false)

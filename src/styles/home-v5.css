@@ -26,7 +26,7 @@
   -webkit-font-smoothing: antialiased;
 }
 .wsv5 a { color: var(--t); }
-.wsv5 .container { width: 95%; max-width: 1550px; margin-left: auto; margin-right: auto; }
+.wsv5 .container { width: min(95%, calc(100% - 48px)); max-width: 1550px; margin-left: auto; margin-right: auto; }
 
 /* ---- type ---- */
 .wsv5 .label { margin: 0 0 12px; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t); }
@@ -60,8 +60,7 @@
 
 /* ---- reveal on scroll ---- */
 @keyframes wsv5-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.wsv5 .reveal { opacity: 0; }
-.wsv5 .reveal.is-visible { opacity: 1; animation: wsv5-fade-up 0.5s ease-out both; }
+.wsv5 .reveal { opacity: 0; } /* revealed via inline style from useReveal, so React re-renders can't wipe it */
 
 /* ---- nav ---- */
 .wsv5 .nav { position: sticky; top: 0; z-index: 50; height: 76px; box-sizing: border-box; background: var(--t); border-bottom: 1px solid rgb(247 243 236 / 0.45); }
@@ -311,5 +310,5 @@
 @media (prefers-reduced-motion: reduce) {
   .wsv5 .tile .ph img, .wsv5 .ar, .wsv5 .mobile-cta { transition: none; }
   .wsv5 .tile:is(:hover, :focus-visible) .ph img { transform: none; }
-  .wsv5 .reveal, .wsv5 .reveal.is-visible { opacity: 1; animation: none; }
+  .wsv5 .reveal { opacity: 1; animation: none !important; }
 }
