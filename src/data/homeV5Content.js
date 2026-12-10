@@ -30,7 +30,7 @@ export const homeV5 = {
       { text: 'Designed, made and fitted by one team' },
       { text: '3-year workmanship guarantee, in writing' },
     ],
-    plateCaption: ['[Kitchen name], [Town]', 'Photographed on completion'],
+    plateCaption: ['Hand-painted cabinetry in deep sage', 'Photographed on completion'],
   },
 
   whatWeMake: {
@@ -80,36 +80,19 @@ export const homeV5 = {
     featuredFallback: {
       imageUrl: img('featured-kitchen.jpg'),
       imageAlt: 'Sage Shaker kitchen corner with three brass pendants over the peninsula',
-      caption: 'Featured kitchen · [Town], Essex',
-      title: '[Project name]',
+      caption: 'Featured project · Essex',
+      title: 'Recent project',
     },
-    needed: "[One sentence about the household and what wasn't working.]",
-    made: '[One sentence on the design and what changed for them.]',
-    trio: [
-      {
-        imageUrl: img('trio-media-wall.jpg'),
-        imageAlt: 'Deep blue built-in drinks cabinet with open shelving',
-        caption: 'Media wall · [Town]',
-        title: '[Project name]',
-      },
-      {
-        imageUrl: img('trio-bedroom.jpg'),
-        imageAlt: 'Bedroom with a navy panelled wall, oak headboard and brass wall lights',
-        imagePosition: '50% 62%',
-        caption: 'Bedroom · [Town]',
-        title: '[Project name]',
-      },
-      {
-        imageUrl: null, // drawn "photograph to come" box until Seb supplies it
-        placeholder: '[Boot room photograph to come]',
-        caption: 'Boot room · [Town]',
-        title: '[Project name]',
-      },
-    ],
+    // Drawn "to come" tile fills trio slots that have no real project yet.
+    trioEmpty: {
+      placeholder: 'Photograph to come',
+      caption: 'More projects on the way',
+      title: 'See all our work',
+    },
   },
 
   standard: {
-    monogramUrl: img('ws-monogram-linen.png'),
+    monogramUrl: img('ws-mark.svg'),
     label: 'Why Ward-Smith',
     heading: 'The standard we keep at home.',
     body: "One question sits behind every recommendation we make: would we have it in our own home? It decides the materials we suggest, the details we won't skip, and how we look after your house while we're working in it.",
@@ -148,8 +131,8 @@ export const homeV5 = {
         posterUrl: img('story-steven.jpg'),
         posterAlt: 'Steven, a homeowner in Billericay, talking to camera',
         videoUrl: 'https://youtube.com/shorts/BGBzn6xJRgw',
-        quote: "[Pull quote from Steven's film, 8–15 words.]",
-        made: '[What we made]',
+        quote: null, // owed by Seb
+        made: null,
       },
       {
         id: 'james',
@@ -158,8 +141,8 @@ export const homeV5 = {
         posterUrl: img('story-james.jpg'),
         posterAlt: 'James, a homeowner in Witham, talking to camera',
         videoUrl: 'https://youtube.com/shorts/g2uby_DMxl4',
-        quote: "[Pull quote from James's film, 8–15 words.]",
-        made: '[What we made]',
+        quote: null, // owed by Seb
+        made: null,
       },
       {
         id: 'jordan',
@@ -168,8 +151,8 @@ export const homeV5 = {
         posterUrl: img('story-jordan.jpg'),
         posterAlt: 'Jordan, a homeowner in Epping, talking to camera',
         videoUrl: 'https://www.youtube.com/shorts/xeYRpy2_W3A',
-        quote: "[Pull quote from Jordan's film, 8–15 words.]",
-        made: '[What we made]',
+        quote: null, // owed by Seb
+        made: null,
       },
       {
         id: 'sarah',
@@ -178,8 +161,8 @@ export const homeV5 = {
         posterUrl: img('story-sarah.jpg'),
         posterAlt: 'Sarah, a homeowner in Great Dunmow, talking to camera',
         videoUrl: 'https://youtube.com/shorts/pe9wdi1qcFk',
-        quote: "[Pull quote from Sarah's film, 8–15 words.]",
-        made: '[What we made]',
+        quote: null, // owed by Seb
+        made: null,
       },
     ],
     googleLine: 'on Google · 56 reviews from homeowners across Essex',

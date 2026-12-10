@@ -5,7 +5,7 @@ import { VideoModal } from '../components/common/VideoModal.jsx'
 import { ScrollToTopOnRouteChange } from '../components/common/ScrollToTopOnRouteChange.jsx'
 import { useCms } from '../context/useCms.js'
 import { useSanityData } from '../hooks/useSanityData.js'
-import { featuredProjectQuery } from '../sanity/queries.js'
+import { featuredProjectQuery, projectsListQuery } from '../sanity/queries.js'
 import { homeV5 } from '../data/homeV5Content.js'
 import { processIntro as processIntroFallback } from '../data/homePageContent.js'
 import '../styles/home-v5.css'
@@ -88,10 +88,20 @@ function PlayIcon({ fill = '#2B2D2F' }) {
   )
 }
 
+const ROOM_LABELS = {
+  kitchen: 'Kitchen',
+  bedroom: 'Bedroom',
+  'boot-room': 'Boot room',
+  'home-office': 'Home office',
+  'media-wall': 'Media wall',
+}
+const roomLabel = (room) => ROOM_LABELS[room] || (room ? room.charAt(0).toUpperCase() + room.slice(1) : 'Project')
+
 export function HomePageV5() {
   const c = homeV5
   const { home } = useCms()
   const { data: featured } = useSanityData(featuredProjectQuery)
+  const { data: allProjects } = useSanityData(projectsListQuery)
   const film = home?.processIntro?.videoUrl ? home.processIntro : processIntroFallback
 
   const rootRef = useRef(null)
@@ -106,13 +116,17 @@ export function HomePageV5() {
   const hasRealFeatured = Boolean(featured?.imageUrl)
   const featuredImg = hasRealFeatured ? featured.imageUrl : c.portfolio.featuredFallback.imageUrl
   const featuredAlt = hasRealFeatured
-    ? `${featured.title} — featured kitchen`
+    ? `${featured.title} — featured project`
     : c.portfolio.featuredFallback.imageAlt
   const featuredCaption = hasRealFeatured
-    ? `Featured kitchen · ${featured.location || 'Essex'}`
+    ? `Featured ${featured.room === 'kitchen' ? 'kitchen' : 'project'} · ${featured.location || 'Essex'}`
     : c.portfolio.featuredFallback.caption
   const featuredTitle = hasRealFeatured ? featured.title : c.portfolio.featuredFallback.title
   const featuredTo = hasRealFeatured ? `/projects/${featured.slug}` : '/projects'
+
+  // Trio: the next real projects after the featured one; drawn "to come" boxes fill the rest.
+  const trioProjects = (allProjects || []).filter((p) => p.slug !== featured?.slug).slice(0, 3)
+  const trioSlots = [...trioProjects, ...Array(Math.max(0, 3 - trioProjects.length)).fill(null)]
 
   return (
     <div className="wsv5" ref={rootRef}>
@@ -127,6 +141,7 @@ export function HomePageV5() {
       <ScrollToTopOnRouteChange />
 
       <header className="nav">
+        <div className="container nav-inner">
         <Link to="/home-v2" className="nav-logo" aria-label="Ward-Smith Kitchens & Home, home">
           <img src={c.nav.wordmarkUrl} alt="Ward-Smith Kitchens & Home" />
         </Link>
@@ -143,6 +158,7 @@ export function HomePageV5() {
         <button type="button" className="nav-burger" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}
         </button>
+        </div>
         <nav aria-label="Main, mobile" className={`nav-drawer${menuOpen ? ' open' : ''}`}>
           {c.nav.links.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setMenuOpen(false)}>
@@ -282,14 +298,12 @@ export function HomePageV5() {
               <div>
                 <p className="caption featured-cap">{featuredCaption}</p>
                 <h3 className="h3 tt">{featuredTitle}</h3>
-                <div className="featured-row">
-                  <h4 className="h4">What they needed</h4>
-                  <p>{c.portfolio.needed}</p>
-                </div>
-                <div className="featured-row last">
-                  <h4 className="h4">What we made</h4>
-                  <p>{c.portfolio.made}</p>
-                </div>
+                {hasRealFeatured && featured.projectOverview ? (
+                  <div className="featured-row last">
+                    <h4 className="h4">What we made</h4>
+                    <p>{featured.projectOverview}</p>
+                  </div>
+                ) : null}
                 <span className="arrow-link">
                   See the full project <span className="ar" aria-hidden="true">→</span>
                 </span>
@@ -297,18 +311,21 @@ export function HomePageV5() {
             </Link>
 
             <div className="trio reveal">
-              {c.portfolio.trio.map((t) => (
-                <Link key={t.caption} to="/projects" className="tile">
-                  {t.imageUrl ? (
+              {trioSlots.map((p, i) =>
+                p ? (
+                  <Link key={p.slug} to={`/projects/${p.slug}`} className="tile">
                     <div className="ph">
-                      <img
-                        src={t.imageUrl}
-                        alt={t.imageAlt}
-                        loading="lazy"
-                        style={t.imagePosition ? { objectPosition: t.imagePosition } : undefined}
-                      />
+                      <img src={p.imageUrl} alt={`${p.title} — ${roomLabel(p.room)}`} loading="lazy" />
                     </div>
-                  ) : (
+                    <p className="caption">
+                      {roomLabel(p.room)} · {p.location || 'Essex'}
+                    </p>
+                    <h3 className="h3 tt">
+                      {p.title} <span className="ar" aria-hidden="true">→</span>
+                    </h3>
+                  </Link>
+                ) : (
+                  <Link key={`empty-${i}`} to="/projects" className="tile">
                     <div className="trio-empty">
                       <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
                         <path
@@ -319,15 +336,15 @@ export function HomePageV5() {
                           vectorEffect="non-scaling-stroke"
                         />
                       </svg>
-                      <p className="caption">{t.placeholder}</p>
+                      <p className="caption">{c.portfolio.trioEmpty.placeholder}</p>
                     </div>
-                  )}
-                  <p className="caption">{t.caption}</p>
-                  <h3 className="h3 tt">
-                    {t.title} <span className="ar" aria-hidden="true">→</span>
-                  </h3>
-                </Link>
-              ))}
+                    <p className="caption">{c.portfolio.trioEmpty.caption}</p>
+                    <h3 className="h3 tt">
+                      {c.portfolio.trioEmpty.title} <span className="ar" aria-hidden="true">→</span>
+                    </h3>
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </section>
@@ -418,9 +435,10 @@ export function HomePageV5() {
                     Play · {s.name}&rsquo;s story
                   </button>
                 </div>
-                <blockquote>“{s.quote}”</blockquote>
-                <figcaption>
-                  {s.name}, {s.town} · {s.made}
+                {s.quote ? <blockquote>“{s.quote}”</blockquote> : null}
+                <figcaption style={s.quote ? undefined : { marginTop: 18 }}>
+                  {s.name}, {s.town}
+                  {s.made ? ` · ${s.made}` : ''}
                 </figcaption>
               </figure>
             ))}
