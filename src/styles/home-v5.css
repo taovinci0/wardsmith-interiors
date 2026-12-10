@@ -288,7 +288,7 @@
   .wsv5 .mark { display: none; }
   .wsv5 .standard { padding: 88px 0; }
   .wsv5 .standard-intro { margin-bottom: 48px; }
-  .wsv5 .standard-mark { height: 46%; top: auto; bottom: -6%; right: -16%; }
+  .wsv5 .standard-mark { display: none; }
   .wsv5 .guarantee { padding: 72px 0; }
   .wsv5 .guarantee-fig .fig { font-size: 150px; }
   .wsv5 .stories { padding: 110px 0 88px; }
@@ -301,6 +301,7 @@
   .wsv5 .tellus { padding: 88px 0; }
   .wsv5 .tellus-copy .btn { width: 100%; justify-content: center; }
   .wsv5 .trade { padding: 72px 0; }
+  .wsv5 .trade .btn { width: 100%; justify-content: center; }
   .wsv5 .footer { padding: 72px 0 110px; }
   .wsv5 .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; background: var(--ln); border-top: 1px solid var(--li); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform 0.3s ease; }
   .wsv5 .mobile-cta.show { transform: none; }
