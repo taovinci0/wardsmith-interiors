@@ -30,7 +30,8 @@ export const homeV5 = {
       { text: 'Designed, made and fitted by one team' },
       { text: '3-year workmanship guarantee, in writing' },
     ],
-    plateCaption: ['Hand-painted cabinetry in deep sage', 'Photographed on completion'],
+    // Plate-caption device returns once Seb names the hero kitchen: ['[Kitchen name], [Town]', 'Photographed on completion']
+    plateCaption: null,
   },
 
   whatWeMake: {
@@ -63,7 +64,8 @@ export const homeV5 = {
     posterUrl: img('film-poster.jpg'),
     posterAlt: 'Seb Ward-Smith in the Wicks Manor workshop',
     captionLeft: 'Inside the workshop, Wicks Manor, Tolleshunt Major',
-    captionRight: 'Silent loop · full film with sound and captions',
+    // Returns as 'Silent loop · full film with sound and captions' once Seb supplies the 15–30s cut
+    captionRight: null,
     label: 'About Ward-Smith',
     heading: 'The rooms you use most deserve the most thought.',
     paragraphs: [

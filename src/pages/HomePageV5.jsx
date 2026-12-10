@@ -202,11 +202,13 @@ export function HomePageV5() {
                 ))}
               </ul>
             </div>
-            <p className="caption hero-plate">
-              {c.hero.plateCaption[0]}
-              <br />
-              {c.hero.plateCaption[1]}
-            </p>
+            {c.hero.plateCaption ? (
+              <p className="caption hero-plate">
+                {c.hero.plateCaption[0]}
+                <br />
+                {c.hero.plateCaption[1]}
+              </p>
+            ) : null}
           </div>
         </section>
 
@@ -257,7 +259,7 @@ export function HomePageV5() {
           </div>
           <div className="container film-caps caption">
             <p>{c.story.captionLeft}</p>
-            <p>{c.story.captionRight}</p>
+            {c.story.captionRight ? <p>{c.story.captionRight}</p> : null}
           </div>
           <div className="container story-grid reveal">
             <div>
