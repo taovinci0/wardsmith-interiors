@@ -83,9 +83,10 @@ export const homeV5 = {
       caption: 'Featured project · Essex',
       title: 'Recent project',
     },
-    // Drawn "to come" tile fills trio slots that have no real project yet.
+    // Photo-backed "see more" tile shown while fewer than three real projects exist.
     trioEmpty: {
-      placeholder: 'Photograph to come',
+      imageUrl: img('trio-media-wall.jpg'),
+      imageAlt: 'Deep blue built-in drinks cabinet with open shelving',
       caption: 'More projects on the way',
       title: 'See all our work',
     },

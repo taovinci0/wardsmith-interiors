@@ -130,18 +130,16 @@
 .wsv5 .featured-row p { margin: 0; font-size: 16px; }
 .wsv5 .featured-cap { margin: 0 0 10px; }
 .wsv5 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgb(43 45 47 / 0.14); border: 1px solid rgb(43 45 47 / 0.14); }
+.wsv5 .trio.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wsv5 .trio .tile { background: var(--sd); padding: 28px; }
-.wsv5 .trio .ph, .wsv5 .trio-empty { height: 340px; margin-bottom: 20px; }
+.wsv5 .trio .ph { height: 340px; margin-bottom: 20px; }
 .wsv5 .trio .caption { margin: 0 0 6px; }
 .wsv5 .trio .h3 .ar { font-family: var(--sans); font-size: 18px; color: var(--t); margin-left: 4px; }
-.wsv5 .trio-empty { position: relative; box-sizing: border-box; border: 1px solid rgb(43 45 47 / 0.22); display: flex; align-items: center; justify-content: center; }
-.wsv5 .trio-empty svg { position: absolute; inset: 0; }
-.wsv5 .trio-empty p { position: relative; margin: 0; padding: 6px 12px; background: var(--sd); }
 
 /* ---- the standard (graphite) ---- */
 .wsv5 .standard { position: relative; background: var(--g); color: var(--ln); padding: 128px 0; overflow: hidden; }
 .wsv5 .standard .container { position: relative; }
-.wsv5 .standard-mark { position: absolute; top: 50%; right: -120px; transform: translateY(-50%); width: 1060px; height: auto; opacity: 0.05; pointer-events: none; }
+.wsv5 .standard-mark { position: absolute; top: -8%; right: -6%; height: 116%; width: auto; opacity: 0.05; pointer-events: none; }
 .wsv5 .standard .label, .wsv5 .standard .h2, .wsv5 .standard .h3, .wsv5 .standard .h4 { color: var(--ln); }
 .wsv5 .standard-intro { margin: 0 0 80px; max-width: 640px; }
 .wsv5 .standard .h2 { margin-bottom: 20px; }
@@ -283,7 +281,7 @@
   .wsv5 .mark { display: none; }
   .wsv5 .standard { padding: 88px 0; }
   .wsv5 .standard-intro { margin-bottom: 48px; }
-  .wsv5 .standard-mark { width: 680px; right: -160px; }
+  .wsv5 .standard-mark { height: 46%; top: auto; bottom: -6%; right: -16%; }
   .wsv5 .guarantee { padding: 72px 0; }
   .wsv5 .guarantee-fig .fig { font-size: 150px; }
   .wsv5 .stories { padding: 110px 0 88px; }

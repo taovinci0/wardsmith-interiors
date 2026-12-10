@@ -124,9 +124,12 @@ export function HomePageV5() {
   const featuredTitle = hasRealFeatured ? featured.title : c.portfolio.featuredFallback.title
   const featuredTo = hasRealFeatured ? `/projects/${featured.slug}` : '/projects'
 
-  // Trio: the next real projects after the featured one; drawn "to come" boxes fill the rest.
+  // Trio: real projects after the featured one. While fewer than three exist,
+  // the last slot is a photo-backed "See all our work" tile and the grid
+  // tightens to two columns, so no empty boxes appear.
   const trioProjects = (allProjects || []).filter((p) => p.slug !== featured?.slug).slice(0, 3)
-  const trioSlots = [...trioProjects, ...Array(Math.max(0, 3 - trioProjects.length)).fill(null)]
+  const trioSlots = trioProjects.length < 3 ? [...trioProjects, null] : trioProjects
+  const trioCols = Math.min(Math.max(trioSlots.length, 2), 3)
 
   return (
     <div className="wsv5" ref={rootRef}>
@@ -310,7 +313,7 @@ export function HomePageV5() {
               </div>
             </Link>
 
-            <div className="trio reveal">
+            <div className={`trio reveal${trioCols === 2 ? ' cols-2' : ''}`}>
               {trioSlots.map((p, i) =>
                 p ? (
                   <Link key={p.slug} to={`/projects/${p.slug}`} className="tile">
@@ -325,18 +328,9 @@ export function HomePageV5() {
                     </h3>
                   </Link>
                 ) : (
-                  <Link key={`empty-${i}`} to="/projects" className="tile">
-                    <div className="trio-empty">
-                      <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <path
-                          d="M0 0 L100 100 M100 0 L0 100"
-                          stroke="#2B2D2F"
-                          strokeOpacity="0.18"
-                          strokeWidth="0.4"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      </svg>
-                      <p className="caption">{c.portfolio.trioEmpty.placeholder}</p>
+                  <Link key={`more-${i}`} to="/projects" className="tile">
+                    <div className="ph">
+                      <img src={c.portfolio.trioEmpty.imageUrl} alt={c.portfolio.trioEmpty.imageAlt} loading="lazy" />
                     </div>
                     <p className="caption">{c.portfolio.trioEmpty.caption}</p>
                     <h3 className="h3 tt">
