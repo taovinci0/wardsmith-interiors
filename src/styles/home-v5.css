@@ -269,8 +269,8 @@
   .wsv5 .hero-media { height: 520px; }
   .wsv5 .hero-media img { width: 100%; object-position: 50% 40%; }
   .wsv5 .hero-foot { margin-top: -56px; display: block; }
-  /* Block bleeds to the left screen edge, leaving a 16px sliver of photo on the right */
-  .wsv5 .hero-block { width: auto; margin-left: -24px; margin-right: -8px; padding: 36px 24px 28px; }
+  /* Block bleeds past the container symmetrically: 12px from each screen edge */
+  .wsv5 .hero-block { width: auto; margin-left: -12px; margin-right: -12px; padding: 36px 24px 28px; }
   .wsv5 .hero-ctas .btn { width: 100%; justify-content: center; }
   .wsv5 .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wsv5 .trust li { padding: 14px 12px 0 0; border-left: 0; }
